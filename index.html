@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAYASHANKAR — A Touch of Elegance, A World of Beauty</title>
+  <meta name="description" content="JAYASHANKAR is a luxury boutique offering curated fine jewellery, cosmetics, skincare, beauty accessories, and bespoke gift sets." />
+
+  <!-- Premium Luxury Typography: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Single Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       STOREFRONT SHELL (Shown for Home, About, Shop, Account, Admin Login)
+       ===================================================================== -->
+  <div id="storefront-shell">
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcement-bar">
+      <span id="announcement-text">Complimentary luxury gift wrapping &amp; free shipping on orders above ₹2,500 &nbsp;·&nbsp; Use code <strong>ELEGANCE10</strong> for 10% off</span>
+    </div>
+
+    <!-- Primary Sticky Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+
+        <!-- Brand Wordmark & Emblem -->
+        <a href="#home" class="brand-logo" data-nav="home" aria-label="JAYASHANKAR Home">
+          <span class="brand-monogram" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+              <polygon points="20,3 37,20 20,37 3,20" />
+              <polygon points="20,9 31,20 20,31 9,20" opacity="0.55" />
+              <circle cx="20" cy="20" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-name" id="header-brand-name">JAYASHANKAR</span>
+            <span class="brand-sub">ATELIER</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-nav="home">Home</button>
+          <button class="nav-link" data-nav="about">About Us</button>
+          <button class="nav-link" data-nav="shop">Shop</button>
+          <button class="nav-link" data-nav="shop" data-filter-cat="Gift Sets">Gift Sets</button>
+          <button class="nav-link" data-nav="account">Account</button>
+        </nav>
+
+        <!-- Header Action Icons -->
+        <div class="header-actions">
+          <button class="icon-btn" id="open-search-btn" aria-label="Search products" title="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          </button>
+          <button class="icon-btn" id="open-wishlist-btn" aria-label="Open wishlist" title="Wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <span class="badge-count" id="wishlist-count">0</span>
+          </button>
+          <button class="icon-btn" id="open-cart-btn" aria-label="Open shopping bag" title="Shopping Bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="badge-count" id="cart-count">0</span>
+          </button>
+          <button class="btn-admin-pill" data-nav="admin-login" title="Admin Portal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-overlay" id="mobile-nav-overlay"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile menu">
+      <div class="drawer-header">
+        <span class="drawer-title">Menu</span>
+        <button class="icon-btn" id="close-mobile-nav" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <button class="mobile-nav-link" data-nav="home">Home</button>
+        <button class="mobile-nav-link" data-nav="about">About Us</button>
+        <button class="mobile-nav-link" data-nav="shop">Shop All</button>
+        <button class="mobile-nav-link" data-nav="shop" data-filter-cat="Jewellery">Jewellery</button>
+        <button class="mobile-nav-link" data-nav="shop" data-filter-cat="Cosmetics">Cosmetics</button>
+        <button class="mobile-nav-link" data-nav="shop" data-filter-cat="Skincare">Skincare</button>
+        <button class="mobile-nav-link" data-nav="shop" data-filter-cat="Beauty Accessories">Beauty Accessories</button>
+        <button class="mobile-nav-link" data-nav="shop" data-filter-cat="Gift Sets">Gift Sets</button>
+        <div class="mobile-nav-divider"></div>
+        <button class="mobile-nav-link" data-nav="account">My Account</button>
+        <button class="mobile-nav-link" data-nav="admin-login">Admin Dashboard</button>
+      </div>
+    </aside>
+
+    <!-- Slide-Down Search Overlay -->
+    <div class="search-overlay" id="search-overlay" aria-hidden="true">
+      <div class="container search-overlay-inner">
+        <div class="search-bar-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <input type="text" id="global-search-input" placeholder="Search jewellery, lipsticks, serums, gift hampers..." autocomplete="off" />
+          <button class="icon-btn" id="close-search-btn" aria-label="Close search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="search-quick-results" id="global-search-results"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         MAIN CONTENT VIEWS (Switched via JavaScript without page reload)
+         ================================================================= -->
+    <main id="storefront-main">
+
+      <!-- ======================= VIEW 1: HOME ======================= -->
+      <section class="page-view active" id="view-home" aria-label="Home">
+
+        <!-- Hero Banner -->
+        <div class="hero-section">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <p class="eyebrow">Signature Boutique Collection &nbsp;·&nbsp; 2026</p>
+              <h1 class="hero-title">A Touch of <em>Elegance</em>,<br />A World of Beauty.</h1>
+              <p class="hero-desc">
+                Discover heirloom-inspired jewellery, velvety cosmetics, botanical skincare, refined beauty accessories, and artfully wrapped gift sets — curated exclusively for luminous everyday luxury.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-nav="shop">Explore Collection</button>
+                <button class="btn btn-outline" data-nav="about">Our Story</button>
+              </div>
+              <div class="hero-metrics">
+                <div class="hero-metric">
+                  <strong id="hero-product-count">25+</strong>
+                  <span>Curated Pieces</span>
+                </div>
+                <div class="hero-metric-divider"></div>
+                <div class="hero-metric">
+                  <strong>100%</strong>
+                  <span>Authentic Luxury</span>
+                </div>
+                <div class="hero-metric-divider"></div>
+                <div class="hero-metric">
+                  <strong>4.9 ★</strong>
+                  <span>Client Rating</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-image-frame">
+                <img
+                  id="hero-main-img"
+                  src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85"
+                  alt="JAYASHANKAR luxury gold jewellery and beauty showcase"
+                  data-fallback-cat="Jewellery"
+                  data-fallback-label="JAYASHANKAR Signature"
+                />
+              </div>
+              <div class="hero-float-card">
+                <span class="hero-float-label">Curator's Pick</span>
+                <strong>Maharani Bridal Kundan Set</strong>
+                <span class="hero-float-price">Complimentary Velvet Keepsake Box</span>
+              </div>
+              <div class="hero-accent-frame" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Collections -->
+        <section class="section section-tinted">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Curated Worlds</p>
+              <h2 class="section-title">Featured Collections</h2>
+              <p class="section-subtitle">Explore our five signature boutiques, thoughtfully composed for gifting and everyday radiance.</p>
+            </div>
+            <div class="collections-grid" id="home-collections-grid">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header row-header">
+              <div>
+                <p class="eyebrow">Just Unwrapped</p>
+                <h2 class="section-title">New Arrivals</h2>
+              </div>
+              <button class="text-link-btn" data-nav="shop" data-sort="newest">View All New Arrivals →</button>
+            </div>
+            <div class="products-grid" id="home-new-arrivals">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Best-Selling Products -->
+        <section class="section section-blush">
+          <div class="container">
+            <div class="section-header row-header">
+              <div>
+                <p class="eyebrow">Most Cherished</p>
+                <h2 class="section-title">Best-Selling Products</h2>
+              </div>
+              <button class="text-link-btn" data-nav="shop" data-sort="rating">Explore All Bestsellers →</button>
+            </div>
+            <div class="products-grid" id="home-bestsellers">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Gift Collections Showcase -->
+        <section class="section gift-showcase-section">
+          <div class="container">
+            <div class="gift-banner">
+              <div class="gift-banner-content">
+                <p class="eyebrow">The Art of Gifting</p>
+                <h2 class="section-title">Bespoke Gift Collections</h2>
+                <p>From velvet jewellery keepsakes to ivory-and-gold beauty hampers, every JAYASHANKAR gift arrives nestled in satin tissue, sealed with gold foil, and paired with your handwritten message.</p>
+                <ul class="gift-perks">
+                  <li>Complimentary satin ribbon &amp; embossed gift wrapping</li>
+                  <li>Personalized calligraphy note card included</li>
+                  <li>Curated hampers for weddings, festivals &amp; milestones</li>
+                </ul>
+                <button class="btn btn-primary" data-nav="shop" data-filter-cat="Gift Sets">Shop Gift Sets</button>
+              </div>
+              <div class="gift-banner-visual">
+                <img
+                  src="https://images.unsplash.com/photo-1598121443852-ff347aff7520?auto=format&fit=crop&w=900&q=85"
+                  alt="Luxury beauty gift set and fragrance flatlay"
+                  data-fallback-cat="Gift Sets"
+                  data-fallback-label="Bespoke Gift Sets"
+                />
+              </div>
+            </div>
+            <div class="products-grid gift-grid" id="home-gift-products">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Boutique Promises -->
+        <section class="section values-strip">
+          <div class="container values-grid">
+            <div class="value-item">
+              <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.5 5.5 21l2-7.8L2 9h7l3-7z"/></svg></span>
+              <h4>Hand-Curated Quality</h4>
+              <p>Every piece is inspected for craftsmanship, finish, and gentle skin safety.</p>
+            </div>
+            <div class="value-item">
+              <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S9 3 6.5 5.5 12 8 12 8zM12 8s3-5 5.5-2.5S12 8 12 8z"/></svg></span>
+              <h4>Signature Gift Wrapping</h4>
+              <p>Complimentary ivory keepsake packaging with satin ribbon on every order.</p>
+            </div>
+            <div class="value-item">
+              <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <h4>Trusted Authenticity</h4>
+              <p>Dermatologically tested formulas and skin-friendly hypoallergenic jewellery.</p>
+            </div>
+            <div class="value-item">
+              <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h4>Concierge Delivery</h4>
+              <p>Thoughtful doorstep dispatch with live order status tracking in your account.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Testimonials -->
+        <section class="section section-tinted">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Kind Words</p>
+              <h2 class="section-title">Loved by Our Patrons</h2>
+              <p class="section-subtitle">Stories from clients who celebrate life's radiant moments with JAYASHANKAR.</p>
+            </div>
+            <div class="testimonials-grid">
+              <article class="testimonial-card">
+                <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="testimonial-quote">“The Maharani Bridal Kundan Set arrived inside a plush velvet box with a handwritten note. The detailing is breathtaking and felt so lightweight through my entire wedding evening.”</p>
+                <div class="testimonial-author">
+                  <span class="author-avatar">AN</span>
+                  <div>
+                    <strong>Ananya Nair</strong>
+                    <span>Bengaluru · Verified Patron</span>
+                  </div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="testimonial-quote">“I switched my morning routine to the Saffron Radiance Serum and Ceramide Cloud Moisturizer. My skin looks luminous even without foundation, and the packaging feels serene on my vanity.”</p>
+                <div class="testimonial-author">
+                  <span class="author-avatar">MR</span>
+                  <div>
+                    <strong>Meera Rajesh</strong>
+                    <span>Chennai · Verified Patron</span>
+                  </div>
+                </div>
+              </article>
+              <article class="testimonial-card">
+                <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="testimonial-quote">“Ordered the Royal Ivory Beauty Hamper for my sister's anniversary. Between the rose gold brushes, velvet lipstick, and gold-sealed ribbon, she said it was the finest gift she has ever received.”</p>
+                <div class="testimonial-author">
+                  <span class="author-avatar">KS</span>
+                  <div>
+                    <strong>Kavya Sharma</strong>
+                    <span>Hyderabad · Verified Patron</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instagram Showcase -->
+        <section class="section instagram-section">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Journal &amp; Aesthetics</p>
+              <h2 class="section-title">Follow <span class="ig-handle" id="home-ig-handle">@jayashankar.boutique</span></h2>
+              <p class="section-subtitle">Daily inspiration, bridal styling notes, skincare rituals, and unboxing moments.</p>
+            </div>
+            <div class="instagram-grid" id="home-instagram-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- ======================= VIEW 2: ABOUT US ======================= -->
+      <section class="page-view" id="view-about" aria-label="About Us">
+        <div class="page-hero">
+          <div class="container">
+            <p class="eyebrow">Our Heritage &amp; Philosophy</p>
+            <h1 class="page-title">About JAYASHANKAR</h1>
+            <p class="page-subtitle">A sanctuary where timeless jewellery craftsmanship meets clean, elevated beauty and the quiet pleasure of thoughtful gifting.</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="container about-split">
+            <div class="about-media">
+              <img
+                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85"
+                alt="Curated cosmetics and beauty essentials at JAYASHANKAR boutique"
+                data-fallback-cat="Cosmetics"
+                data-fallback-label="JAYASHANKAR Atelier"
+              />
+            </div>
+            <div class="about-copy">
+              <p class="eyebrow">Company Introduction</p>
+              <h2 class="section-title">Refined Essentials for Every Chapter of Grace</h2>
+              <p>
+                <strong>JAYASHANKAR</strong> is a premier modern boutique dedicated to women and gift-givers who cherish elegance without excess. Born from a passion for fine artistry and mindful self-care, our atelier curates heirloom-inspired jewellery, velvety cosmetics, botanical skincare, salon-grade beauty accessories, and ready-to-gift hampers.
+              </p>
+              <p>
+                Whether you are selecting delicate pearl drops for a quiet dinner, refreshing your daily skincare ritual, or commissioning a celebratory hamper for someone dear, we believe every purchase should feel serene, personal, and deeply memorable.
+              </p>
+              <button class="btn btn-primary" data-nav="shop">Discover the Boutique</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Brand Story Timeline -->
+        <section class="section section-tinted">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Our Journey</p>
+              <h2 class="section-title">The Brand Story</h2>
+            </div>
+            <div class="story-timeline">
+              <div class="timeline-card">
+                <span class="timeline-year">Chapter I</span>
+                <h3>A Curated Beginning</h3>
+                <p>Started as an intimate family boutique showcasing handcrafted festive jewellery and bespoke bridal trousseau pieces wrapped in raw silk.</p>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-year">Chapter II</span>
+                <h3>The Beauty Atelier</h3>
+                <p>Expanded into luxury cosmetics and gentle botanical skincare formulated to complement warm undertones, humid climates, and sensitive skin.</p>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-year">Chapter III</span>
+                <h3>Accessories &amp; Gifting</h3>
+                <p>Introduced Korean-inspired hair accessories, rose-gold brush collections, and signature heirloom jewellery boxes crafted for effortless gifting.</p>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-year">Today</span>
+                <h3>A World of Beauty Online</h3>
+                <p>Serving patrons nationwide with a seamless digital boutique, personalized account care, live order tracking, and complimentary concierge wrapping.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Vision & Mission -->
+        <section class="section">
+          <div class="container vm-grid">
+            <div class="vm-card">
+              <p class="eyebrow">Looking Ahead</p>
+              <h3>Our Vision</h3>
+              <p>To be India's most trusted modern luxury boutique — celebrated for bringing together timeless adornment, clean beauty rituals, and unforgettable gifting under a single standard of understated grace.</p>
+            </div>
+            <div class="vm-card vm-card-blush">
+              <p class="eyebrow">Our Commitment</p>
+              <h3>Our Mission</h3>
+              <p>To carefully curate authentic, skin-kind, and enduringly beautiful creations; to honor every patron with transparent guidance and white-glove service; and to turn everyday moments into treasured rituals.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Products & Services -->
+        <section class="section section-blush">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">What We Offer</p>
+              <h2 class="section-title">Products &amp; Boutique Services</h2>
+            </div>
+            <div class="services-grid">
+              <div class="service-card">
+                <h4>Fine &amp; Fashion Jewellery</h4>
+                <p>Kundan drops, layered necklaces, freshwater pearl bracelets, solitaire rings, and bridal sets finished in skin-safe gold tones.</p>
+              </div>
+              <div class="service-card">
+                <h4>Luminous Cosmetics</h4>
+                <p>Velvet matte lipsticks, mirror-shine glosses, breathable foundations, silk compacts, and curated makeup kits.</p>
+              </div>
+              <div class="service-card">
+                <h4>Ritual Skincare</h4>
+                <p>Gentle face washes, ceramide moisturizers, saffron vitamin C serums, airy SPF 50+ sunscreens, and French pink clay masks.</p>
+              </div>
+              <div class="service-card">
+                <h4>Beauty Accessories</h4>
+                <p>Beechwood paddle brushes, rose-gold makeup brush sets, and elegant Korean pearl claw clips &amp; silk satin scrunchies.</p>
+              </div>
+              <div class="service-card">
+                <h4>Bespoke Gift Hampers</h4>
+                <p>Ready-to-present velvet jewellery boxes, indulgent beauty hampers, and mini discovery sets tailored for every celebration.</p>
+              </div>
+              <div class="service-card">
+                <h4>Personal Concierge</h4>
+                <p>Need shade matching, bridal pairing advice, or custom corporate gifting? Reach our stylists directly via our enquiry desk.</p>
+              </div>
+            </div>
+            <div class="center-cta">
+              <button class="btn btn-outline" data-nav="account" data-account-tab="enquiries">Send a Boutique Enquiry</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================= VIEW 3: SHOP ======================= -->
+      <section class="page-view" id="view-shop" aria-label="Shop">
+        <div class="page-hero compact">
+          <div class="container">
+            <p class="eyebrow">The Complete Boutique</p>
+            <h1 class="page-title" id="shop-heading">All Collections</h1>
+            <p class="page-subtitle" id="shop-subheading">Filter by category, beauty ritual, or price to discover your next signature piece.</p>
+          </div>
+        </div>
+
+        <section class="section shop-section">
+          <div class="container">
+            <!-- Shop Controls Toolbar -->
+            <div class="shop-toolbar">
+              <div class="shop-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                <input type="text" id="shop-search-input" placeholder="Search by product name, category or finish..." />
+                <button class="clear-inline-btn" id="shop-search-clear" aria-label="Clear search" hidden>×</button>
+              </div>
+              <div class="shop-sort-controls">
+                <label class="select-group">
+                  <span>Price</span>
+                  <select id="shop-price-filter">
+                    <option value="all">All Prices</option>
+                    <option value="0-1000">Under ₹1,000</option>
+                    <option value="1000-2500">₹1,000 – ₹2,500</option>
+                    <option value="2500-5000">₹2,500 – ₹5,000</option>
+                    <option value="5000-999999">Above ₹5,000</option>
+                  </select>
+                </label>
+                <label class="select-group">
+                  <span>Sort</span>
+                  <select id="shop-sort-select">
+                    <option value="featured">Featured First</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="newest">Newest Arrivals</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="name">Name: A – Z</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="filter-pills-row" id="shop-category-pills" role="tablist" aria-label="Product categories"></div>
+
+            <!-- Subcategory Pills (Contextual) -->
+            <div class="filter-subpills-row" id="shop-subcategory-pills" hidden></div>
+
+            <!-- Results Bar -->
+            <div class="shop-results-bar">
+              <p id="shop-results-count">Showing 0 products</p>
+              <button class="text-link-btn small" id="shop-reset-filters" hidden>Reset All Filters</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="products-grid" id="shop-products-grid"></div>
+
+            <!-- Shop Empty State -->
+            <div class="empty-state" id="shop-empty-state" hidden>
+              <div class="empty-icon">◇</div>
+              <h3>No pieces match your selection</h3>
+              <p>Try broadening your search, choosing another category, or resetting your active filters.</p>
+              <button class="btn btn-outline" id="empty-reset-btn">Browse All Products</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================= VIEW 4: CUSTOMER ACCOUNT (CRM) ======================= -->
+      <section class="page-view" id="view-account" aria-label="Customer Account">
+        <div class="page-hero compact">
+          <div class="container">
+            <p class="eyebrow">Clientele Concierge</p>
+            <h1 class="page-title" id="account-hero-title">My Account</h1>
+            <p class="page-subtitle">Manage your profile, delivery addresses, saved favourites, orders, and boutique enquiries.</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="container">
+
+            <!-- AUTH STATE: LOGGED OUT -->
+            <div id="account-auth-panel">
+              <div class="auth-layout">
+                <div class="auth-card">
+                  <div class="auth-tabs" role="tablist">
+                    <button class="auth-tab active" data-auth-tab="login">Sign In</button>
+                    <button class="auth-tab" data-auth-tab="register">Create Account</button>
+                  </div>
+
+                  <!-- Login Form -->
+                  <form id="customer-login-form" class="auth-form active" novalidate>
+                    <h3>Welcome Back</h3>
+                    <p class="form-intro">Sign in to view your orders, track deliveries, and manage your saved addresses.</p>
+                    <div class="form-field">
+                      <label for="login-email">Email Address</label>
+                      <input type="email" id="login-email" required placeholder="you@example.com" />
+                    </div>
+                    <div class="form-field">
+                      <label for="login-password">Password</label>
+                      <input type="password" id="login-password" required placeholder="Enter your password" />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    <div class="demo-credentials-box">
+                      <span><strong>Demo Patron:</strong> ananya@example.com &nbsp;/&nbsp; demo123</span>
+                      <button type="button" class="text-link-btn small" id="fill-demo-customer">Auto-fill</button>
+                    </div>
+                  </form>
+
+                  <!-- Register Form -->
+                  <form id="customer-register-form" class="auth-form" novalidate>
+                    <h3>Join JAYASHANKAR</h3>
+                    <p class="form-intro">Create a patron profile for effortless checkout and personalized care.</p>
+                    <div class="form-field">
+                      <label for="reg-name">Full Name</label>
+                      <input type="text" id="reg-name" required placeholder="Priya Menon" />
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-field">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="you@example.com" />
+                      </div>
+                      <div class="form-field">
+                        <label for="reg-phone">Phone Number</label>
+                        <input type="tel" id="reg-phone" required placeholder="+91 98765 43210" />
+                      </div>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-field">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required minlength="6" placeholder="Min. 6 characters" />
+                      </div>
+                      <div class="form-field">
+                        <label for="reg-confirm">Confirm Password</label>
+                        <input type="password" id="reg-confirm" required placeholder="Repeat password" />
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                  </form>
+                </div>
+
+                <!-- Guest Enquiry Card -->
+                <div class="card enquiry-guest-card">
+                  <p class="eyebrow">Speak With Our Atelier</p>
+                  <h3>Customer Enquiry</h3>
+                  <p class="form-intro">Questions about jewellery sizing, skincare pairings, bulk gifting, or an existing order? Send us a note.</p>
+                  <form id="guest-enquiry-form" novalidate>
+                    <div class="form-row-2">
+                      <div class="form-field">
+                        <label for="geq-name">Your Name</label>
+                        <input type="text" id="geq-name" required placeholder="Full name" />
+                      </div>
+                      <div class="form-field">
+                        <label for="geq-phone">Phone</label>
+                        <input type="tel" id="geq-phone" placeholder="+91 98765 43210" />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="geq-email">Email Address</label>
+                      <input type="email" id="geq-email" required placeholder="you@example.com" />
+                    </div>
+                    <div class="form-field">
+                      <label for="geq-subject">Subject</label>
+                      <select id="geq-subject">
+                        <option>Product &amp; Shade Guidance</option>
+                        <option>Bridal &amp; Festive Gift Hampers</option>
+                        <option>Order Status &amp; Delivery</option>
+                        <option>Skincare Consultation</option>
+                        <option>General Enquiry</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="geq-message">Message</label>
+                      <textarea id="geq-message" rows="4" required placeholder="Tell us how we can assist you..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-outline btn-block">Submit Enquiry</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- AUTH STATE: LOGGED IN -->
+            <div id="account-dashboard-panel" hidden>
+              <div class="account-shell">
+                <aside class="account-sidebar">
+                  <div class="account-user-card">
+                    <div class="avatar-lg" id="acct-avatar">AN</div>
+                    <h3 id="acct-user-name">Ananya Nair</h3>
+                    <p id="acct-user-email">ananya@example.com</p>
+                  </div>
+                  <nav class="account-nav" aria-label="Account sections">
+                    <button class="account-nav-btn active" data-account-tab="overview">Overview</button>
+                    <button class="account-nav-btn" data-account-tab="profile">Edit Profile</button>
+                    <button class="account-nav-btn" data-account-tab="addresses">Delivery Addresses</button>
+                    <button class="account-nav-btn" data-account-tab="orders">Orders &amp; Tracking</button>
+                    <button class="account-nav-btn" data-account-tab="history">Purchase History</button>
+                    <button class="account-nav-btn" data-account-tab="wishlist">My Wishlist</button>
+                    <button class="account-nav-btn" data-account-tab="enquiries">Enquiries &amp; Support</button>
+                    <button class="account-nav-btn logout-btn" id="customer-logout-btn">Sign Out</button>
+                  </nav>
+                </aside>
+
+                <div class="account-content">
+                  <!-- Sub-tab: Overview -->
+                  <div class="account-tab-pane active" id="acct-tab-overview"></div>
+                  <!-- Sub-tab: Edit Profile -->
+                  <div class="account-tab-pane" id="acct-tab-profile"></div>
+                  <!-- Sub-tab: Addresses -->
+                  <div class="account-tab-pane" id="acct-tab-addresses"></div>
+                  <!-- Sub-tab: Orders & Tracking -->
+                  <div class="account-tab-pane" id="acct-tab-orders"></div>
+                  <!-- Sub-tab: Purchase History -->
+                  <div class="account-tab-pane" id="acct-tab-history"></div>
+                  <!-- Sub-tab: Wishlist -->
+                  <div class="account-tab-pane" id="acct-tab-wishlist"></div>
+                  <!-- Sub-tab: Enquiries -->
+                  <div class="account-tab-pane" id="acct-tab-enquiries"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================= VIEW 5: ADMIN LOGIN ======================= -->
+      <section class="page-view" id="view-admin-login" aria-label="Admin Portal Login">
+        <div class="admin-login-section">
+          <div class="admin-login-card">
+            <div class="admin-login-brand">
+              <span class="brand-monogram">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <polygon points="20,3 37,20 20,37 3,20" />
+                  <polygon points="20,9 31,20 20,31 9,20" opacity="0.55" />
+                  <circle cx="20" cy="20" r="2.2" fill="currentColor" />
+                </svg>
+              </span>
+              <p class="eyebrow">Management Suite</p>
+              <h2>JAYASHANKAR Atelier</h2>
+              <p>Sign in with your administrator credentials to manage products, categories, patrons, orders, and shop insights.</p>
+            </div>
+            <form id="admin-login-form" novalidate>
+              <div class="form-field">
+                <label for="admin-email">Administrator Email</label>
+                <input type="email" id="admin-email" required placeholder="admin@jayashankar.com" />
+              </div>
+              <div class="form-field">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" required placeholder="Enter password" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Enter Admin Dashboard</button>
+              <div class="demo-credentials-box">
+                <span><strong>Demo Admin:</strong> admin@jayashankar.com &nbsp;/&nbsp; admin123</span>
+                <button type="button" class="text-link-btn small" id="fill-demo-admin">Auto-fill</button>
+              </div>
+              <button type="button" class="back-store-link" data-nav="home">← Return to Customer Boutique</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================
+         STOREFRONT FOOTER
+         ================================================================= -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <span class="brand-name" id="footer-brand-name">JAYASHANKAR</span>
+            <span class="brand-tagline" id="footer-tagline">A Touch of Elegance, A World of Beauty.</span>
+          </div>
+          <p class="footer-desc">A luxury boutique curating fine jewellery, velvety cosmetics, botanical skincare, refined beauty accessories, and bespoke gift sets.</p>
+          <div class="footer-social">
+            <a href="#home" data-nav="home" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#shop" data-nav="shop" aria-label="Boutique" title="Shop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </a>
+            <a href="#account" data-nav="account" data-account-tab="enquiries" aria-label="Email" title="Enquiries">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><button data-nav="home">Home</button></li>
+            <li><button data-nav="about">About Us</button></li>
+            <li><button data-nav="shop">Shop All</button></li>
+            <li><button data-nav="account">My Account</button></li>
+            <li><button data-nav="admin-login">Admin Portal</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><button data-nav="shop" data-filter-cat="Jewellery">Jewellery</button></li>
+            <li><button data-nav="shop" data-filter-cat="Cosmetics">Cosmetics</button></li>
+            <li><button data-nav="shop" data-filter-cat="Skincare">Skincare</button></li>
+            <li><button data-nav="shop" data-filter-cat="Beauty Accessories">Beauty Accessories</button></li>
+            <li><button data-nav="shop" data-filter-cat="Gift Sets">Gift Sets</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Boutique Contact</h4>
+          <ul class="contact-list">
+            <li id="footer-address">14 Heritage Promenade, Lavelle Road, Bengaluru 560001</li>
+            <li id="footer-phone">+91 80 4128 7900</li>
+            <li id="footer-email">concierge@jayashankar.com</li>
+            <li>Mon – Sun: 10:30 AM – 8:30 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>© <span id="footer-year">2026</span> <span id="footer-copy-brand">JAYASHANKAR</span>. All rights reserved.</p>
+          <p class="footer-note">Crafted with quiet luxury &nbsp;·&nbsp; Demo storefront (no live payment gateway)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /#storefront-shell -->
+
+
+  <!-- =====================================================================
+       ADMIN DASHBOARD SHELL (Separate interface inside the same HTML file)
+       ===================================================================== -->
+  <div id="admin-shell" hidden>
+    <div class="admin-sidebar-overlay" id="admin-sidebar-overlay"></div>
+
+    <!-- Admin Left Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <span class="brand-monogram">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+            <polygon points="20,3 37,20 20,37 3,20" />
+            <circle cx="20" cy="20" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <strong id="admin-brand-label">JAYASHANKAR</strong>
+          <span>Admin Atelier</span>
+        </div>
+        <button class="icon-btn admin-sidebar-close" id="admin-sidebar-close" aria-label="Close sidebar">×</button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <button class="admin-nav-btn active" data-admin-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard Overview</span>
+        </button>
+        <button class="admin-nav-btn" data-admin-section="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>
+          <span>Product Management</span>
+        </button>
+        <button class="admin-nav-btn" data-admin-section="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <span>Category Management</span>
+        </button>
+        <button class="admin-nav-btn" data-admin-section="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customer Management</span>
+        </button>
+        <button class="admin-nav-btn" data-admin-section="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Order Management</span>
+          <span class="nav-pill" id="admin-pending-badge">0</span>
+        </button>
+        <button class="admin-nav-btn" data-admin-section="insights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          <span>Shop Insights</span>
+        </button>
+        <button class="admin-nav-btn" data-admin-section="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <button class="admin-side-link" id="admin-view-store-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>View Storefront</span>
+        </button>
+        <button class="admin-side-link danger" id="admin-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Main Workspace -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button class="icon-btn admin-menu-toggle" id="admin-menu-toggle" aria-label="Open admin menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+          </button>
+          <div>
+            <h1 class="admin-page-title" id="admin-page-title">Dashboard Overview</h1>
+            <p class="admin-page-date" id="admin-current-date"></p>
+          </div>
+        </div>
+        <div class="admin-topbar-right">
+          <button class="btn btn-outline btn-sm" id="admin-quick-add-product">+ Add Product</button>
+          <div class="admin-profile-chip">
+            <span class="avatar-sm">JS</span>
+            <div class="admin-profile-meta">
+              <strong>Boutique Admin</strong>
+              <span id="admin-topbar-email">admin@jayashankar.com</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-section active" id="admin-sec-overview"></div>
+        <div class="admin-section" id="admin-sec-products"></div>
+        <div class="admin-section" id="admin-sec-categories"></div>
+        <div class="admin-section" id="admin-sec-customers"></div>
+        <div class="admin-section" id="admin-sec-orders"></div>
+        <div class="admin-section" id="admin-sec-insights"></div>
+        <div class="admin-section" id="admin-sec-settings"></div>
+      </main>
+    </div>
+  </div><!-- /#admin-shell -->
+
+
+  <!-- =====================================================================
+       SLIDE-OVER DRAWERS: SHOPPING CART & WISHLIST
+       ===================================================================== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="side-drawer" id="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <div>
+        <h3 class="drawer-title">Shopping Bag</h3>
+        <span class="drawer-sub" id="cart-drawer-sub">0 items</span>
+      </div>
+      <button class="icon-btn" id="close-cart-btn" aria-label="Close bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="shipping-progress" id="cart-shipping-bar">
+      <p id="cart-shipping-msg">Add ₹2,500 more for complimentary shipping.</p>
+      <div class="progress-track"><div class="progress-fill" id="cart-shipping-fill"></div></div>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer" id="cart-drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promo-code-input" placeholder="Promo code (e.g. ELEGANCE10)" />
+        <button class="btn btn-outline btn-sm" id="apply-promo-btn">Apply</button>
+      </div>
+      <div class="promo-applied" id="promo-applied-msg" hidden></div>
+      <div class="totals-list">
+        <div class="total-row"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+        <div class="total-row" id="cart-discount-row" hidden><span>Promo Discount</span><strong id="cart-discount">-₹0</strong></div>
+        <div class="total-row"><span>Shipping</span><strong id="cart-shipping">₹0</strong></div>
+        <div class="total-row"><span id="cart-tax-label">GST (5%)</span><strong id="cart-tax">₹0</strong></div>
+        <div class="total-row grand-total"><span>Total</span><strong id="cart-grand-total">₹0</strong></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="proceed-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlist-drawer" aria-label="Wishlist">
+    <div class="drawer-header">
+      <div>
+        <h3 class="drawer-title">Saved Wishlist</h3>
+        <span class="drawer-sub" id="wishlist-drawer-sub">0 items</span>
+      </div>
+      <button class="icon-btn" id="close-wishlist-btn" aria-label="Close wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+    <div class="drawer-footer" id="wishlist-drawer-footer">
+      <button class="btn btn-outline btn-block" id="clear-wishlist-btn">Clear Wishlist</button>
+    </div>
+  </aside>
+
+
+  <!-- =====================================================================
+       MODAL SYSTEM (Product Details, Checkout, Order Confirmation, Admin Forms)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Single Vanilla JavaScript File -->
+  <script src="script.js?v=2"></script>
+</body>
+</html>
